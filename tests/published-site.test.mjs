@@ -16,7 +16,7 @@ test('published routes cover the standalone learner activity and adult pack',asy
 test('deployment verification accepts exact HTML and uses a revision-specific HTTPS URL',async()=>{
  await verifyPage(publishedBase,rev,'educators/',sample,async(url,options)=>{
   assert.equal(url.href,publishedBase+'educators/?rev='+rev);
-  assert.equal(options.redirect,'error');assert.equal(options.cache,'no-store');
+  assert.equal(options.redirect,'follow');assert.equal(options.cache,'no-store');
   return html();
  });
 });
@@ -24,6 +24,8 @@ test('deployment verification fails closed on stale bytes, error responses and w
  await assert.rejects(verifyPage(publishedBase,rev,'',sample,async()=>html('old')),/deployed bytes differ/);
  await assert.rejects(verifyPage(publishedBase,rev,'',sample,async()=>html('missing',404)),/HTTP 404/);
  await assert.rejects(verifyPage(publishedBase,rev,'',sample,async()=>html(sample,200,'text/plain')),/unexpected content type/);
+ const elsewhere=html();Object.defineProperty(elsewhere,'url',{value:'https://example.org/'});
+ await assert.rejects(verifyPage(publishedBase,rev,'',sample,async()=>elsewhere),/redirected outside/);
  assert.throws(()=>validateDeployment('https://example.org/',rev),/unexpected deployment/);
  assert.throws(()=>validateDeployment(publishedBase,'main'),/immutable commit/);
 });

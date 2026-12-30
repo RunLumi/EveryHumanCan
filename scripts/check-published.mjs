@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 
-export const publishedBase='https://runlumi.github.io/EveryHumanCan/';
+export const publishedBase='https://runlumi.app/everyhumancan/';
 export const routes=Object.freeze([
  ['', 'index.html'],
  ['educators/', 'educators/index.html'],
@@ -22,7 +22,9 @@ export async function verifyPage(base,revision,route,expected,fetcher=fetch){
  validateDeployment(base,revision);
  const url=new URL(route,base);
  url.searchParams.set('rev',revision);
- const response=await fetcher(url,{redirect:'error',cache:'no-store',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(12000)});
+ const response=await fetcher(url,{redirect:'follow',cache:'no-store',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(12000)});
+ // The Worker redirects guide.html to guide. Any other destination is a failure.
+ if(response.url)assert.ok(response.url.startsWith(publishedBase),'redirected outside the site at '+route);
  assert.ok(response.ok,'HTTP '+response.status+' at '+route);
  assert.match(response.headers.get('content-type')??'',/^text\/html(?:;|$)/i,'unexpected content type at '+route);
  const body=Buffer.from(await response.arrayBuffer());
