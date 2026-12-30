@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'streamentry/EveryHumanCan' && github.ref == 'refs/heads/main'
+    if: github.repository == 'RunLumi/EveryHumanCan' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,7 +32,7 @@ jobs:
         # A slow or failed plan must not block publishing; the indexnow job then fails visibly.
         continue-on-error: true
         timeout-minutes: 2
-        run: node scripts/indexnow.mjs plan docs "https://streamentry.github.io/EveryHumanCan/" "$RUNNER_TEMP/indexnow-plan.json"
+        run: node scripts/indexnow.mjs plan docs "https://runlumi.github.io/EveryHumanCan/" "$RUNNER_TEMP/indexnow-plan.json"
       - name: Keep the IndexNow plan for after deployment
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
