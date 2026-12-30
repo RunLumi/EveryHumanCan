@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 
-export const publishedBase='https://streamentry.github.io/EveryHumanCan/';
+export const publishedBase='https://runlumi.github.io/EveryHumanCan/';
 export const routes=Object.freeze([
  ['', 'index.html'],
  ['educators/', 'educators/index.html'],

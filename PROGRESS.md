@@ -106,3 +106,9 @@ For each update record date, actual evidence, open issues, and the next observab
 - `strategy/SEO-GEO.md` keeps the educator pack, worksheets and assessments `noindex`, so an assessment is not found in search before it is used. Nothing checked this: removing the tag in the generator and regenerating passed every test. `node --test` now fails if an adult page loses `noindex`, if the learner page gains it, if IndexNow would announce anything but the learner page, or if `docs/` holds an HTML file outside the nine verified routes.
 - No page, worksheet, assessment or setting changed. Public availability still means the forms are not secure, as `pilots/numeracy/ASSESSMENTS.md` says; `noindex` only keeps them out of search results that honour it.
 - Evidence level remains 0. Issue #2 remains the human validation gate.
+
+## 2026-12-31 — site address after the move to RunLumi
+- Observed: the repository moved to the RunLumi organization on 2026-12-27. The old site address, including the educator portal, returns 404; the same pages open under https://runlumi.github.io/EveryHumanCan/. Old repository links still redirect.
+- The Pages guard named the old owner, so the next deployment should have been skipped without an error. The check after deployment also accepted only the old address. Both now use RunLumi, as do the IndexNow plan and the current links in the README, discovery, distribution and search documents. `node --test` now fails if they stop matching.
+- No page, worksheet, assessment or answer key changed. Worksheet footers keep the old repository link, which redirects. Not verified: a real deployment, which happens only after a merge.
+- Evidence level remains 0. Issue #2 remains the human validation gate. Next action: maintainer review of this change.
