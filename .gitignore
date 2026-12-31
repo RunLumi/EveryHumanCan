@@ -4,3 +4,8 @@ node_modules/
 .env.*
 coverage/
 private/
+
+# Generated hosting output
+.hosting/
+.wrangler/
+node_modules/

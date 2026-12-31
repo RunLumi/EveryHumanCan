@@ -112,3 +112,8 @@ For each update record date, actual evidence, open issues, and the next observab
 - The Pages guard named the old owner, so the next deployment should have been skipped without an error. The check after deployment also accepted only the old address. Both now use RunLumi, as do the IndexNow plan and the current links in the README, discovery, distribution and search documents. `node --test` now fails if they stop matching.
 - No page, worksheet, assessment or answer key changed. Worksheet footers keep the old repository link, which redirects. Not verified: a real deployment, which happens only after a merge.
 - Evidence level remains 0. Issue #2 remains the human validation gate. Next action: maintainer review of this change.
+
+## 2026-12-31 — official address on runlumi.app
+- The owner asked for every project to be served from runlumi.app. The deployment now publishes the unchanged `docs/` folder to https://runlumi.app/everyhumancan/ through a Cloudflare Worker, checks it byte for byte, and then publishes GitHub Pages as a mirror whose pages link to the official address. See `strategy/HOSTING.md`.
+- No page, worksheet, assessment or answer key changed. The adult pack and assessments stay `noindex` on both hosts.
+- Evidence level remains 0. Issue #2 remains the human validation gate.
