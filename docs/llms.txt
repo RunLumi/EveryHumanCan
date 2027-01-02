@@ -1,0 +1,8 @@
+# EveryHumanCan
+
+> A draft, practice-only maths activity: adding two-digit numbers with regrouping, in English or Vietnamese. It is free, works offline and needs no account. It has not been tested with learners, and no learning gains have been measured.
+
+- [Practice activity](https://runlumi.app/everyhumancan/): eight problems in each of three sessions, with worked hints shown on request.
+- [Source code, charter and pilot plan](https://github.com/RunLumi/EveryHumanCan): how the project defines independent mastery and what must be reviewed before any learner pilot.
+
+Content: CC BY 4.0. Code: MIT.

@@ -18,10 +18,10 @@ never report one unless you have observed it.
   learning gains that have not been measured.
 - Pages stay self-contained: no tracking, network requests or external assets for SEO.
 - English and Vietnamese text must match in meaning.
-- **Known gap:** the learner page has no canonical URL, Open Graph tags or JSON-LD, there
-  is no sitemap, and no automated check covers the other rules here. Without a sitemap, IndexNow
-  is not told about deleted pages. Add them when the page is approved for learners,
-  since the prototype is frozen until then.
+- The learner page carries a canonical URL, Open Graph tags, JSON-LD marked as a draft and a
+  `share.png` image. `docs/sitemap.xml` and `docs/llms.txt` name that page only. The owner
+  asked for this on 2 January 2027, ahead of learner approval; no lesson content changed.
+  `node --test` checks these. The other rules here still have no automated check.
 
 ## Content
 
