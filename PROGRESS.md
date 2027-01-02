@@ -117,3 +117,8 @@ For each update record date, actual evidence, open issues, and the next observab
 - The owner asked for every project to be served from runlumi.app. The deployment now publishes the unchanged `docs/` folder to https://runlumi.app/everyhumancan/ through a Cloudflare Worker, checks it byte for byte, and then publishes GitHub Pages as a mirror whose pages link to the official address. See `strategy/HOSTING.md`.
 - No page, worksheet, assessment or answer key changed. The adult pack and assessments stay `noindex` on both hosts.
 - Evidence level remains 0. Issue #2 remains the human validation gate.
+
+## 2027-01-02 — search metadata for the learner page
+- The owner asked for every project to have a sitemap and sound search metadata. The learner page now has a canonical URL, Open Graph tags, JSON-LD marked as a draft, a social image, `sitemap.xml` and `llms.txt`. This lifts the earlier plan to wait for learner approval. The adult pack and assessments stay `noindex` and are in neither file.
+- No exercise, wording on the page, worksheet, assessment or answer key changed. `node --test` and the local Chromium browser and print checks passed. Not verified: indexing, ranking or any social preview.
+- Evidence level remains 0. Issue #2 remains the human validation gate.

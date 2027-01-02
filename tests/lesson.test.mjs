@@ -23,7 +23,9 @@ test('language keys match and contain nonempty text',()=>{
  for(const locale of Object.values(data.strings)) for(const value of Object.values(locale)) assert.ok(typeof value==='string'&&value.trim());
 });
 test('no obvious external resources, persistence or network APIs',()=>{
- assert.doesNotMatch(html,/<(?:script|img|link)[^>]+(?:src|href)=["']https?:/i);
+ // The canonical address is the one absolute link allowed: a browser never fetches it.
+ const resources=html.replace('<link rel="canonical" href="https://runlumi.app/everyhumancan/">','');
+ assert.doesNotMatch(resources,/<(?:script|img|link)[^>]+(?:src|href)=["']https?:/i);
  assert.doesNotMatch(script,/\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB)\b/);
 });
 test('assessment keys and distinct practice items',()=>{

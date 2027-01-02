@@ -40,3 +40,23 @@ test('only the learner activity is indexable; the adult pack, worksheets and ass
  }
  assert.deepEqual([...(await readBuild(docs,new URL(publishedBase))).keys()],[publishedBase],'IndexNow may announce the learner activity only');
 });
+test('the learner page names its official address, says it is a draft and is the only sitemap entry',async()=>{
+ const read=path=>readFile(new URL('../docs/'+path,import.meta.url),'utf8');
+ const page=await read('index.html');
+ const meta=name=>page.match(new RegExp('<meta (?:name|property)="'+name+'" content="([^"]*)"'))?.[1];
+ assert.equal(readPage(page).canonical,publishedBase);
+ assert.equal(meta('og:url'),publishedBase);
+ assert.equal(meta('og:description'),meta('description'));
+ assert.match(meta('description'),/draft/i);
+ const data=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(data.url,publishedBase);
+ assert.equal(data.creativeWorkStatus,'Draft');
+ assert.equal(data.description,meta('description'));
+ const image=meta('og:image');
+ assert.ok(image.startsWith(publishedBase));
+ const png=await readFile(new URL('../docs/'+image.slice(publishedBase.length),import.meta.url));
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+ assert.deepEqual([...(await read('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),[publishedBase]);
+ for(const [,link] of (await read('llms.txt')).matchAll(/\]\((https?:[^)]+)\)/g))
+  assert.ok(!link.startsWith(publishedBase+'educators/'),'llms.txt must not send readers to the adult pack');
+});
